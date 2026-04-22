@@ -1,0 +1,4 @@
+rootProject.name = 'addressbook-spring-react'
+
+include 'backend'
+include 'frontend'

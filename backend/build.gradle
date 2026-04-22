@@ -1,0 +1,48 @@
+buildscript {
+    repositories {
+        maven {
+            url 'https://nexus.sovcombank.group/repository/maven-public/'
+            credentials {
+                username = System.getenv('NEXUS_USERNAME') ?: 'anonymous'
+                password = System.getenv('NEXUS_PASSWORD') ?: ''
+            }
+        }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.springframework.boot:spring-boot-gradle-plugin:3.4.0'
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    maven {
+        url 'https://nexus.sovcombank.group/repository/maven-public/'
+        credentials {
+            username = System.getenv('NEXUS_USERNAME') ?: 'anonymous'
+            password = System.getenv('NEXUS_PASSWORD') ?: ''
+        }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'mysql:mysql-connector-java:8.0.33'  // ✅ Указана версия
+    implementation 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:mysql'
+}
